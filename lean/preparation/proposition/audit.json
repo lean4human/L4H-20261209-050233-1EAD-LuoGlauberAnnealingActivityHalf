@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive degree and no loops force at least two states. Tied energies are allowed.",
+      "clause": "finite-regular-neighbourhood",
+      "conclusion": "The activity bound is required on every trajectory in this class of graphs.",
+      "definitions": "Fin N labels the states. neighbours j gives the finite set of destinations proposed from j.",
+      "dependencies": "Finite neighbourhood sets supply exactly the terms in each column’s off-diagonal sum.",
+      "hypotheses": "The size, symmetry and irreflexivity premises give the common-degree undirected simple graph.",
+      "nonvacuity": "Two states joined by a single edge satisfy the hypotheses with degree one.",
+      "quantifiers": "Every nonempty finite state set, real energy assignment and common positive degree is quantified.",
+      "scope_and_credit": "Preprint §IV.A Eq. (31) and §IV.B Eqs. (35)–(40) give the graph and equal-degree setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct non-neighbours give a zero transition. Equal energies give a Glauber acceptance of one half.",
+      "clause": "gibbs-and-transition",
+      "conclusion": "The off-diagonal probability agrees with Eq. (31) and every full transition column sums to one.",
+      "definitions": "The normalized exponential and its destination Gibbs ratio implement Eqs. (31)–(32), with the complementary diagonal.",
+      "dependencies": "Positivity of real exponentials and the finite neighbourhood sums ensure the kernel is stochastic.",
+      "hypotheses": "Positive Gibbs weights, positive common degree and irreflexivity justify the quotients and diagonal sum.",
+      "nonvacuity": "With a two-state edge and equal energies every transition entry is one half.",
+      "quantifiers": "The weights and transition formula apply to each state and each destination and source pair.",
+      "scope_and_credit": "Preprint §II p. 2 defines the Gibbs law. Section IV.A p. 5 gives Eqs. (31) and (32).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Horizon zero requires only the thermal start and the next transition. Section IV.A lists the schedule through κ, so Eq. (39) uses a one-step extension at the closed endpoint.",
+      "clause": "strict-cooling-and-endpoint",
+      "conclusion": "The last tested activity uses distribution p(κ) and the kernel at inverse temperature β(κ+1).",
+      "definitions": "The positive physical temperature has reciprocal β, so cooling gives increasing inverse temperatures.",
+      "dependencies": "Equation (33) determines the next-step argument, and Eq. (39) supplies the closed range.",
+      "hypotheses": "Initial inverse temperature is positive and every adjacent comparison through κ is strict.",
+      "nonvacuity": "The schedule β(t) = t+1 satisfies strict cooling for arbitrary natural horizons.",
+      "quantifiers": "The horizon κ and inverse-temperature schedule through κ+1 are universally quantified.",
+      "scope_and_credit": "Preprint p. 5 and Appendix A use actual jump indices below κ. The next-temperature convention reconciles the printed endpoint with Eq. (33).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero no recursive update is required. The activity at κ can be evaluated directly from p(κ).",
+      "clause": "thermal-start-and-evolution",
+      "conclusion": "Equation (30) updates each population using the next transition in destination-first indexing.",
+      "definitions": "The trajectory p holds current probability columns and starts with the Gibbs distribution at β(0).",
+      "dependencies": "Each column contains d nonnegative off-diagonal weights at most 1/d and the complementary diagonal.",
+      "hypotheses": "The initial Gibbs condition and the transition recursion determine the population prefix.",
+      "nonvacuity": "Normalization makes the Gibbs start a probability vector and each transition preserves that property.",
+      "quantifiers": "Every time slice through κ is a probability vector and every state is updated at each t < κ.",
+      "scope_and_credit": "Preprint Eq. (30) gives the recursion and the paragraph before Eq. (39) requires the thermal start.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-transitions are excluded and distinct non-neighbours contribute zero.",
+      "clause": "off-diagonal-activity",
+      "conclusion": "Finset.univ.erase j gives the off-diagonal mass of the source column j after weighting by p_j(k).",
+      "definitions": "annealingActivity is the total jump probability using the next kernel and current population.",
+      "dependencies": "The two finite sums reproduce Eq. (33) by interchanging the indices of summation.",
+      "hypotheses": "The weights are the current probability column and the Glauber-transition entries.",
+      "nonvacuity": "A two-state edge with equal energies reaches jump probability one half at every step.",
+      "quantifiers": "At each step the double sum covers every source and all distinct destinations.",
+      "scope_and_credit": "Preprint p. 5 Eq. (33) defines the activity. Equation (34) associates its sum with the expected jump count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 both Gibbs distributions order the states by energy, making every correction term in Eq. (40) nonnegative.",
+      "clause": "pointwise-half-bound",
+      "conclusion": "The pointwise upper bound is one half and equality is admitted.",
+      "definitions": "The scalar activity uses the population at k and the next transition temperature.",
+      "dependencies": "Equation (40) uses the sum of all local passivities. The Petersen witness for Eq. (41) has negative P₀(1) with total activity approximately 0.264692.",
+      "hypotheses": "The regular graph, Gibbs start, cooling and population recursion precede this conclusion.",
+      "nonvacuity": "Two adjacent states with equal energies and any strictly cooling schedule attain equality.",
+      "quantifiers": "The inequality is required at every natural k ≤ κ of every admissible trajectory.",
+      "scope_and_credit": "Luo, Zhen, Liu, Ebler and Dahlsten pose Eq. (39) in §IV.B p. 6. Figure 1 supplies numerical evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8725f9fcf92c9c2147daf51b4bd32873d671aa789f201435b6b78dcef125016d",
+  "repository": "lean4human/L4H-20261209-050233-1EAD-LuoGlauberAnnealingActivityHalf",
+  "reviewer_operation": "site-review-LfQ4BWWxuEzWoOLVjpdq9_302cSPketqF_cnQ_C8cZs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived arXiv:2311.10424v1 PDF identifies the five proposers and poses Eq. (39) in §IV.B. Each clause anchors the graph, Gibbs weights, transitions, cooling, trajectory, jump sum or conclusion in the frozen files. Section IV.A lists the schedule through κ and Eq. (33) specifies a next kernel. Extending the schedule by one entry implements the printed closed range of Eq. (39). Quantifying all such prefixes is equivalent to requiring the bound at each actual jump index of every finite cooling run. The manuscript and independently compiled Lean target agree with this reading. Figure 1 supplies numerical evidence. The later Petersen result refutes local passivity preservation and the total activity at its violating step is below the proposed bound. The journal DOI is bibliographic and the exact locator is on the fixed preprint.",
+  "source_digest": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1",
+  "target_id": "proposition"
+}
