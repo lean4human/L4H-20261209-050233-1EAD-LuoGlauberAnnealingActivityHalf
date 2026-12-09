@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-050233-1EAD-LuoGlauberAnnealingActivityHalf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a Glauber simulated annealing run from the Gibbs distribution, define its discrete activity at step $k$ by Eq. (33).\n$$\nA^D(k)=\\sum_{j\\in V}\\sum_{\\substack{i\\in V\\\\i\\ne j}}P_{ij}(k+1)\\,p_j(k).\n$$\nDoes every run under the assumptions below satisfy $A^D(k)\\le \\tfrac12$ at every integer $0\\le k\\le\\kappa$, including $k=0$?",
+          "title": "Luo et al.’s one-half activity bound for Glauber simulated annealing (Eq. 39)",
+          "value": "A pointwise bound by one half would bound the mean probability of moving between distinct states by one half and justify the activity input to the finite-time performance bound in §IV.D."
+        },
+        "zh": {
+          "statement": "对从吉布斯分布出发的 Glauber 模拟退火过程，按式（33）定义第 $k$ 步的离散活度。\n$$\nA^D(k)=\\sum_{j\\in V}\\sum_{\\substack{i\\in V\\\\i\\ne j}}P_{ij}(k+1)\\,p_j(k).\n$$\n满足下列假设的每个退火过程，是否都在每个整数步 $0\\le k\\le\\kappa$ 满足 $A^D(k)\\le \\tfrac12$，包括 $k=0$？",
+          "title": "Luo 等人的 Glauber 模拟退火活度上界猜想（式 39）",
+          "value": "若每一步的转移活度都不超过二分之一，跳转到不同状态的平均概率也不超过二分之一，从而为第 IV.D 节的有限时间性能界提供所用的活度上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yutong Luo",
+          "Yi-Zheng Zhen",
+          "Xiangjing Liu",
+          "Daniel Ebler",
+          "Oscar Dahlsten"
+        ],
+        "locator": "arXiv:2311.10424v1, p. 6, §IV.B, Eq. (39), “It is thus reasonable to conjecture that [A^D(k) ≤ 1/2, 0 ≤ k ≤ κ].” See p. 5, Eqs. (30)–(33), and p. 6, Eqs. (38) and (40), for the dynamics, the activity and the equal-sized neighbourhoods.",
+        "path": "README.md",
+        "prior_credit": "The five authors proposed the pointwise activity bound and supplied numerical evidence in Fig. 1. In §IV.B they proved the equal-neighbourhood equilibrium bound (38) and derived the sufficient condition of neighbourhood passivity in Eqs. (40)–(41). TrureTuring later formalized a Petersen-graph failure of the preservation of neighbourhood passivity. The activity at the violating step in that run is below one half.",
+        "revision": "eb0ddf7dc710d52f51276429c437ed0befa18652",
+        "sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1"
+      },
+      "state": "preparing",
+      "target_digest": "bd475d0e8c6b953740c7e5c5a1f1f061ae14d03c4cf991f687d7b3d7e19e961c"
+    }
+  }
 }
