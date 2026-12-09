@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be a nonempty finite set of states with real energies $E_i$. The neighbourhoods $N(j)$ define an undirected simple graph in which each state has exactly $d\\ge 1$ neighbours.",
+      "id": "finite-regular-neighbourhood",
+      "lean_fragment": "∀ (N d κ : ℕ) (neighbours : Fin N → Finset (Fin N)) (E : Fin N → ℝ)\n    (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ),\n    0 < N →\n    0 < d →\n    (∀ j, (neighbours j).card = d ∧ j ∉ neighbours j) →\n    (∀ i j, i ∈ neighbours j ↔ j ∈ neighbours i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Gibbs distribution is\n$$\n\\gamma_i(t)=\\frac{\\exp(-\\beta(t)E_i)}{\\sum_{\\ell\\in V}\\exp(-\\beta(t)E_\\ell)}.\n$$\n\nUse the Glauber transition probabilities\n$$\nP_{ij}(t)=\\frac{\\gamma_i(t)}{d\\bigl(\\gamma_i(t)+\\gamma_j(t)\\bigr)}\n\\quad \\text{if }i\\in N(j).\n$$\nSet $P_{ij}(t)=0$ for distinct non-neighbours and $P_{jj}(t)=1-\\sum_{\\ell\\ne j}P_{\\ell j}(t)$.",
+      "id": "gibbs-and-transition",
+      "lean_fragment": "noncomputable def annealingGibbs {N : ℕ} (E : Fin N → ℝ) (β : ℝ) (i : Fin N) : ℝ :=\n  Real.exp (-(β * E i)) / ∑ j, Real.exp (-(β * E j))\n\n/-- Eq. (32), with the destination index first. -/\nnoncomputable def glauberAcceptance {N : ℕ} (E : Fin N → ℝ) (β : ℝ)\n    (i j : Fin N) : ℝ :=\n  annealingGibbs E β i / (annealingGibbs E β i + annealingGibbs E β j)\n\n/-- Eq. (31) for a neighbourhood of common size `d`. -/\nnoncomputable def glauberTransition {N : ℕ} (neighbours : Fin N → Finset (Fin N))\n    (d : ℕ) (E : Fin N → ℝ) (β : ℝ) (i j : Fin N) : ℝ :=\n  if i = j then\n    1 - ∑ l ∈ neighbours j, glauberAcceptance E β l j / (d : ℝ)\n  else if i ∈ neighbours j then\n    glauberAcceptance E β i j / (d : ℝ)\n  else\n    0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\kappa\\ge 0$ be an integer. The inverse temperatures satisfy $0<\\beta(0)<\\cdots<\\beta(\\kappa+1)$. The final inverse temperature in this list supplies the transition probabilities used to evaluate $A^D(\\kappa)$.",
+      "id": "strict-cooling-and-endpoint",
+      "lean_fragment": "0 < β 0 →\n    (∀ t ≤ κ, β t < β (t + 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le t\\le\\kappa$, $p(t)$ is a probability vector with $p(0)=\\gamma(0)$. For $0\\le t<\\kappa$, evolve it by $p_i(t+1)=\\sum_{j\\in V}P_{ij}(t+1)p_j(t)$.",
+      "id": "thermal-start-and-evolution",
+      "lean_fragment": "(∀ t ≤ κ, (∀ i, 0 ≤ p t i) ∧ ∑ i, p t i = 1) →\n    p 0 = annealingGibbs E (β 0) →\n    (∀ t < κ, ∀ i,\n      p (t + 1) i = ∑ j, glauberTransition neighbours d E (β (t + 1)) i j * p t j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A^D(k)=\\sum_{j\\in V}\\sum_{\\substack{i\\in V\\\\i\\ne j}}P_{ij}(k+1)\\,p_j(k).",
+      "id": "off-diagonal-activity",
+      "lean_fragment": "∑ j, ∑ i ∈ Finset.univ.erase j, glauberTransition neighbours d E βNext i j * p j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every run under the assumptions below satisfy $A^D(k)\\le \\tfrac12$ at every integer $0\\le k\\le\\kappa$, including $k=0$?",
+      "id": "pointwise-half-bound",
+      "lean_fragment": "∀ k ≤ κ, annealingActivity neighbours d E (β (k + 1)) (p k) ≤ (1 / 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb0ddf7dc710d52f51276429c437ed0befa18652",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the pointwise conjecture for common-degree Glauber annealing from a Gibbs start. Its endpoint uses the next inverse temperature as in Eq. (33).",
+      "credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten proposed Eq. (39) in the 2023 preprint. They proved the equilibrium bound in Eq. (38) and gave numerical evidence in Fig. 1. TrureTuring later formalized the failure of neighbourhood passivity preservation in Eq. (41).",
+      "motivation": "The pointwise bound would give the iteration-averaged jump probability bound used in the annealing performance estimate of §IV.D.",
+      "statement": "For a Glauber simulated annealing run from the Gibbs distribution, define its discrete activity at step $k$ by Eq. (33).\n$$\nA^D(k)=\\sum_{j\\in V}\\sum_{\\substack{i\\in V\\\\i\\ne j}}P_{ij}(k+1)\\,p_j(k).\n$$\nDoes every run under the assumptions below satisfy $A^D(k)\\le \\tfrac12$ at every integer $0\\le k\\le\\kappa$, including $k=0$?",
+      "title": "Luo et al.’s one-half activity bound for Glauber simulated annealing (Eq. 39)"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化等大小邻域上从吉布斯分布开始的严格降温过程，要求总活度每步至多为二分之一。末步按式（33）使用下一项逆温。",
+      "credit": "Yutong Luo、Yi-Zheng Zhen、Xiangjing Liu、Daniel Ebler 与 Oscar Dahlsten 在 2023 年预印本提出式（39），在图 1 提供数值证据，并在式（38）证明平衡活度上界。式（41）邻域被动性保持预期的后续形式化反例归功于 TrureTuring。",
+      "motivation": "逐步活度上界推出平均跳转概率上界，为原文第 IV.D 节的退火性能估计提供所用的活度界。",
+      "statement": "对从吉布斯分布出发的 Glauber 模拟退火过程，按式（33）定义第 $k$ 步的离散活度。\n$$\nA^D(k)=\\sum_{j\\in V}\\sum_{\\substack{i\\in V\\\\i\\ne j}}P_{ij}(k+1)\\,p_j(k).\n$$\n满足下列假设的每个退火过程，是否都在每个整数步 $0\\le k\\le\\kappa$ 满足 $A^D(k)\\le \\tfrac12$，包括 $k=0$？",
+      "title": "Luo 等人的 Glauber 模拟退火活度上界猜想（式 39）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050233-1EAD-LuoGlauberAnnealingActivityHalf",
+  "review_scope": {
+    "boundary_cases": "Both printed endpoints are included. The endpoint κ uses the next inverse temperature of Eq. (33). Finite real energies give strictly positive Gibbs weights.",
+    "correspondence": {
+      "conclusion": "Every activity indexed by 0 ≤ k ≤ κ is at most one half, evaluated at β(k+1) with p(k).",
+      "correspondence": "The frozen manuscript, bilingual publication text and Lean target agree on the state space, weights, time indices, quantifiers and inequality.",
+      "definitions": "Normalized Gibbs weights, destination-first Glauber transitions, probability-column recursion and a finite off-diagonal double sum.",
+      "hypotheses": "Nonempty finite state space, real energies, symmetric loopless common positive degree, a Gibbs start, and positive strictly increasing inverse temperatures.",
+      "reviewer": "site-review-LfQ4BWWxuEzWoOLVjpdq9_302cSPketqF_cnQ_C8cZs",
+      "scope": "Equation (39) gives pointwise activity in the equal-neighbourhood setting. Equation (38) concerns equilibrium, Eq. (41) concerns local passivity, and Eqs. (47), (50), (56) and (58) concern energy-relaxation rates.",
+      "source_statement": "arXiv:2311.10424v1, §IV.B p. 6, Eq. (39). See §II p. 2 and §IV.A–B p. 5 for the Gibbs law and Eqs. (30)–(33)."
+    },
+    "dependencies": "The target uses Mathlib real exponentials and finite sums. Irreflexivity makes the diagonal complement exactly one minus the off-diagonal mass.",
+    "domains": "Finite real-energy state spaces with Glauber updates on regular simple graphs and probability trajectories starting from Gibbs.",
+    "nonvacuity": "A two-state edge with constant energy and β(t)=t+1 admits all horizons and attains activity one half.",
+    "preparer": "site-publication-eb0ddf7dc710d52f51276429c437ed0befa18652",
+    "reviewer": "site-review-LfQ4BWWxuEzWoOLVjpdq9_302cSPketqF_cnQ_C8cZs",
+    "source_sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1",
+    "target_digest": "bd475d0e8c6b953740c7e5c5a1f1f061ae14d03c4cf991f687d7b3d7e19e961c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yutong Luo",
+      "Yi-Zheng Zhen",
+      "Xiangjing Liu",
+      "Daniel Ebler",
+      "Oscar Dahlsten"
+    ],
+    "locator": "arXiv:2311.10424v1, p. 6, §IV.B, Eq. (39), “It is thus reasonable to conjecture that [A^D(k) ≤ 1/2, 0 ≤ k ≤ κ].” See p. 5, Eqs. (30)–(33), and p. 6, Eqs. (38) and (40), for the dynamics, the activity and the equal-sized neighbourhoods.",
+    "path": "README.md",
+    "prior_credit": "The five authors proposed the pointwise activity bound and supplied numerical evidence in Fig. 1. In §IV.B they proved the equal-neighbourhood equilibrium bound (38) and derived the sufficient condition of neighbourhood passivity in Eqs. (40)–(41). TrureTuring later formalized a Petersen-graph failure of the preservation of neighbourhood passivity. The activity at the violating step in that run is below one half.",
+    "revision": "eb0ddf7dc710d52f51276429c437ed0befa18652",
+    "sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1"
+  },
+  "source_digest": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1",
+  "sources": {
+    "README.md": {
+      "sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\n\nopen scoped BigOperators\n\n/-- The Gibbs population at inverse temperature `β`. -/\nnoncomputable def annealingGibbs {N : ℕ} (E : Fin N → ℝ) (β : ℝ) (i : Fin N) : ℝ :=\n  Real.exp (-(β * E i)) / ∑ j, Real.exp (-(β * E j))\n\n/-- Eq. (32), with the destination index first. -/\nnoncomputable def glauberAcceptance {N : ℕ} (E : Fin N → ℝ) (β : ℝ)\n    (i j : Fin N) : ℝ :=\n  annealingGibbs E β i / (annealingGibbs E β i + annealingGibbs E β j)\n\n/-- Eq. (31) for a neighbourhood of common size `d`. -/\nnoncomputable def glauberTransition {N : ℕ} (neighbours : Fin N → Finset (Fin N))\n    (d : ℕ) (E : Fin N → ℝ) (β : ℝ) (i j : Fin N) : ℝ :=\n  if i = j then\n    1 - ∑ l ∈ neighbours j, glauberAcceptance E β l j / (d : ℝ)\n  else if i ∈ neighbours j then\n    glauberAcceptance E β i j / (d : ℝ)\n  else\n    0\n\n/-- Eq. (33), using the next inverse temperature and the current population. -/\nnoncomputable def annealingActivity {N : ℕ} (neighbours : Fin N → Finset (Fin N))\n    (d : ℕ) (E : Fin N → ℝ) (βNext : ℝ) (p : Fin N → ℝ) : ℝ :=\n  ∑ j, ∑ i ∈ Finset.univ.erase j, glauberTransition neighbours d E βNext i j * p j\n\n/-- Eq. (39). Evaluating activity at `κ` uses `β (κ + 1)` by Eq. (33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N d κ : ℕ) (neighbours : Fin N → Finset (Fin N)) (E : Fin N → ℝ)\n    (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ),\n    0 < N →\n    0 < d →\n    (∀ j, (neighbours j).card = d ∧ j ∉ neighbours j) →\n    (∀ i j, i ∈ neighbours j ↔ j ∈ neighbours i) →\n    0 < β 0 →\n    (∀ t ≤ κ, β t < β (t + 1)) →\n    (∀ t ≤ κ, (∀ i, 0 ≤ p t i) ∧ ∑ i, p t i = 1) →\n    p 0 = annealingGibbs E (β 0) →\n    (∀ t < κ, ∀ i,\n      p (t + 1) i = ∑ j, glauberTransition neighbours d E (β (t + 1)) i j * p t j) →\n    ∀ k ≤ κ, annealingActivity neighbours d E (β (k + 1)) (p k) ≤ (1 / 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "bd475d0e8c6b953740c7e5c5a1f1f061ae14d03c4cf991f687d7b3d7e19e961c"
+  },
+  "target_id": "proposition"
+}
