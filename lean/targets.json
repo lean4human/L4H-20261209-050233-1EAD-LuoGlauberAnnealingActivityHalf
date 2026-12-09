@@ -24,6 +24,30 @@
           "value": "若每一步的转移活度都不超过二分之一，跳转到不同状态的平均概率也不超过二分之一，从而为第 IV.D 节的有限时间性能界提供所用的活度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both printed endpoints are included. The endpoint κ uses the next inverse temperature of Eq. (33). Finite real energies give strictly positive Gibbs weights.",
+        "correspondence": {
+          "conclusion": "Every activity indexed by 0 ≤ k ≤ κ is at most one half, evaluated at β(k+1) with p(k).",
+          "correspondence": "The frozen manuscript, bilingual publication text and Lean target agree on the state space, weights, time indices, quantifiers and inequality.",
+          "definitions": "Normalized Gibbs weights, destination-first Glauber transitions, probability-column recursion and a finite off-diagonal double sum.",
+          "hypotheses": "Nonempty finite state space, real energies, symmetric loopless common positive degree, a Gibbs start, and positive strictly increasing inverse temperatures.",
+          "reviewer": "site-review-LfQ4BWWxuEzWoOLVjpdq9_302cSPketqF_cnQ_C8cZs",
+          "scope": "Equation (39) gives pointwise activity in the equal-neighbourhood setting. Equation (38) concerns equilibrium, Eq. (41) concerns local passivity, and Eqs. (47), (50), (56) and (58) concern energy-relaxation rates.",
+          "source_statement": "arXiv:2311.10424v1, §IV.B p. 6, Eq. (39). See §II p. 2 and §IV.A–B p. 5 for the Gibbs law and Eqs. (30)–(33)."
+        },
+        "dependencies": "The target uses Mathlib real exponentials and finite sums. Irreflexivity makes the diagonal complement exactly one minus the off-diagonal mass.",
+        "domains": "Finite real-energy state spaces with Glauber updates on regular simple graphs and probability trajectories starting from Gibbs.",
+        "evidence": {
+          "audit_sha256": "e34c4b83bff7898615ba4e8193f1245be5744eccbea212047a9260a75ade1cc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8725f9fcf92c9c2147daf51b4bd32873d671aa789f201435b6b78dcef125016d"
+        },
+        "nonvacuity": "A two-state edge with constant energy and β(t)=t+1 admits all horizons and attains activity one half.",
+        "preparer": "site-publication-eb0ddf7dc710d52f51276429c437ed0befa18652",
+        "reviewer": "site-review-LfQ4BWWxuEzWoOLVjpdq9_302cSPketqF_cnQ_C8cZs",
+        "source_sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1",
+        "target_digest": "bd475d0e8c6b953740c7e5c5a1f1f061ae14d03c4cf991f687d7b3d7e19e961c"
+      },
       "source": {
         "authors": [
           "Yutong Luo",
@@ -38,7 +62,7 @@
         "revision": "eb0ddf7dc710d52f51276429c437ed0befa18652",
         "sha256": "1a22358e5dcabed9fd9b15ced38af387a233391dcfa679cec1383b83b4b3f9e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd475d0e8c6b953740c7e5c5a1f1f061ae14d03c4cf991f687d7b3d7e19e961c"
     }
   }
